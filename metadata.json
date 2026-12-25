@@ -1,0 +1,6 @@
+{
+  "name": "Lumen v2",
+  "description": "Assistant console with an audio-reactive reactor core, live telemetry sparklines, timers, memory notes, voice control, and Gemini-powered responses.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

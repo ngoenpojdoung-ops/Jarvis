@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lumen-bg: #04080d;
+  --color-lumen-panel: #08121c;
+  --color-lumen-panel-2: #0b1826;
+  --color-lumen-line: #14324a;
+  --color-lumen-line-hot: #2a6f98;
+  --color-lumen-cyan: #5ad8ff;
+  --color-lumen-cyan-dim: #2b7f9e;
+  --color-lumen-amber: #ffb454;
+  --color-lumen-ok: #5eead4;
+  --color-lumen-err: #ff6b6b;
+  --color-lumen-fg: #cfe8f5;
+  --color-lumen-dim: #7fa0b5;
+  --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+:root {
+  --accent-rgb: 90, 216, 255;
+  --accent-soft: #a0e8ff;
+  --accent-core: #5ad8ff;
+  --accent-dim: #2b7f9e;
+  --accent-line: #2a6f98;
+  --grid-line: #14324a;
+}
+
+[data-protocol="focus"] {
+  --color-lumen-cyan: #5eead4;
+  --color-lumen-cyan-dim: #258074;
+  --color-lumen-line: #123c3c;
+  --color-lumen-line-hot: #248a82;
+  --color-lumen-panel: #071416;
+  --color-lumen-panel-2: #0a1d20;
+  --accent-rgb: 94, 234, 212;
+  --accent-soft: #b6fff2;
+  --accent-core: #5eead4;
+  --accent-dim: #258074;
+  --accent-line: #248a82;
+  --grid-line: #123c3c;
+}
+
+[data-protocol="alert"] {
+  --color-lumen-cyan: #ffb454;
+  --color-lumen-cyan-dim: #9e5f1c;
+  --color-lumen-line: #472916;
+  --color-lumen-line-hot: #a35a24;
+  --color-lumen-panel: #150b07;
+  --color-lumen-panel-2: #1f100a;
+  --accent-rgb: 255, 180, 84;
+  --accent-soft: #ffd99e;
+  --accent-core: #ffb454;
+  --accent-dim: #9e5f1c;
+  --accent-line: #a35a24;
+  --grid-line: #472916;
+}
+
+[data-protocol="stealth"] {
+  --color-lumen-cyan: #7ea3c4;
+  --color-lumen-cyan-dim: #3d566d;
+  --color-lumen-line: #182533;
+  --color-lumen-line-hot: #355069;
+  --color-lumen-panel: #060b11;
+  --color-lumen-panel-2: #091119;
+  --color-lumen-fg: #a8bfd1;
+  --accent-rgb: 126, 163, 196;
+  --accent-soft: #adc8e0;
+  --accent-core: #7ea3c4;
+  --accent-dim: #3d566d;
+  --accent-line: #355069;
+  --grid-line: #182533;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    background-color: var(--color-lumen-bg);
+    color: var(--color-lumen-fg);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.55;
+    color-scheme: dark;
+    min-height: 100vh;
+  }
+
+  body {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 35%, rgba(4, 8, 13, 0.48), var(--color-lumen-bg) 78%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@layer components {
+  .lumen-panel {
+    position: relative;
+    background: linear-gradient(180deg, var(--color-lumen-panel-2), var(--color-lumen-panel));
+    border: 1px solid var(--color-lumen-line);
+    padding: 14px 16px 16px;
+    min-width: 0;
+    transition: border-color 280ms ease, background-color 280ms ease;
+  }
+
+  .lumen-panel::before,
+  .lumen-panel::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--color-lumen-cyan);
+    pointer-events: none;
+    transition: border-color 280ms ease;
+  }
+
+  .lumen-panel::before {
+    top: -1px;
+    left: -1px;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  .lumen-panel::after {
+    bottom: -1px;
+    right: -1px;
+    border-left: 0;
+    border-top: 0;
+  }
+
+  .lumen-switch {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--color-lumen-line-hot);
+    width: 52px;
+    height: 26px;
+    padding: 0;
+    position: relative;
+    cursor: pointer;
+    transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .lumen-switch::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 16px;
+    height: 16px;
+    background: var(--color-lumen-dim);
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .lumen-switch[aria-checked="true"] {
+    border-color: var(--color-lumen-cyan);
+    box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.28);
+  }
+
+  .lumen-switch[aria-checked="true"]::after {
+    transform: translateX(26px);
+    background: var(--color-lumen-cyan);
+  }
+
+  .lumen-switch:focus-visible {
+    outline: 2px solid var(--color-lumen-cyan);
+    outline-offset: 2px;
+  }
+
+  .lumen-chip {
+    background: transparent;
+    border: 1px solid var(--color-lumen-line-hot);
+    color: var(--color-lumen-cyan);
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 9px 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .lumen-chip:hover {
+    background: rgba(var(--accent-rgb), 0.12);
+    border-color: var(--color-lumen-cyan);
+  }
+
+  .lumen-chip[aria-pressed="true"] {
+    background: var(--color-lumen-cyan);
+    color: var(--color-lumen-bg);
+    border-color: var(--color-lumen-cyan);
+    box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.28);
+  }
+
+  .lumen-chip:focus-visible {
+    outline: 2px solid var(--color-lumen-cyan);
+    outline-offset: 2px;
+  }
+
+  .lumen-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-lumen-line-hot) transparent;
+  }
+
+  .lumen-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .lumen-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .lumen-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--color-lumen-line-hot);
+  }
+
+  .lumen-meter-bar {
+    position: absolute;
+    inset: 0;
+    background: var(--color-lumen-cyan);
+    box-shadow: 0 0 8px var(--color-lumen-cyan);
+    transform-origin: left center;
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumen-switch,
+  .lumen-switch::after,
+  .lumen-chip,
+  .lumen-dimmable,
+  .lumen-panel,
+  .lumen-panel::before,
+  .lumen-panel::after {
+    transition: none !important;
+  }
+}
