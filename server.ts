@@ -1,5 +1,6 @@
 import dotenv from 'dotenv';
 import express, { type Request, type Response } from 'express';
+import fs from 'fs';
 import http from 'http';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -614,13 +615,21 @@ async function startServer() {
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
-        hmr: process.env.DISABLE_HMR === 'true' ? false : { server },
+        hmr: false,
+        ws: false,
       },
       appType: 'spa',
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(__dirname, 'dist');
+    const candidates = [
+      path.resolve(__dirname, 'dist'),
+      __dirname,
+      path.resolve(process.cwd(), 'dist'),
+    ];
+    const distDir =
+      candidates.find((dir) => fs.existsSync(path.join(dir, 'index.html'))) ||
+      path.resolve(process.cwd(), 'dist');
     app.use(express.static(distDir));
     app.get('*', (_req: Request, res: Response) => {
       res.sendFile(path.join(distDir, 'index.html'));

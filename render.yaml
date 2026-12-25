@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: lumen-v2-console
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build && npx esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/server.mjs
+    startCommand: node dist/server.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
